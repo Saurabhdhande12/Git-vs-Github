@@ -1,0 +1,583 @@
+# Git Cheat Sheet for Beginners & DevOps Engineers
+
+## 1. Git Setup & Configuration
+
+### Configure Username
+
+```bash
+git config --global user.name "Your Name"
+```
+
+Sets the username associated with your commits.
+
+### Configure Email
+
+```bash
+git config --global user.email "your-email@example.com"
+```
+
+Sets the email associated with your commits.
+
+### Enable Colored Output
+
+```bash
+git config --global color.ui auto
+```
+
+Enables colorized Git output for better readability.
+
+### View Configuration
+
+```bash
+git config --list
+```
+
+Displays all configured Git settings.
+
+---
+
+# 2. Repository Initialization & Cloning
+
+### Initialize a New Repository
+
+```bash
+git init
+```
+
+Creates a new Git repository in the current directory.
+
+### Clone an Existing Repository
+
+```bash
+git clone <repository-url>
+```
+
+Example:
+
+```bash
+git clone https://github.com/user/project.git
+```
+
+Downloads a repository from GitHub to your local machine.
+
+---
+
+# 3. Checking Repository Status
+
+### Check Current Status
+
+```bash
+git status
+```
+
+Displays:
+- Untracked files
+- Modified files
+- Staged files
+- Branch information
+
+---
+
+# 4. Working Directory & Staging Area
+
+### Add a Specific File
+
+```bash
+git add filename
+```
+
+Stages a specific file.
+
+### Add All Files
+
+```bash
+git add .
+```
+
+Stages all new and modified files.
+
+### Unstage a File
+
+```bash
+git reset filename
+```
+
+Removes a file from the staging area while keeping changes.
+
+### View Unstaged Changes
+
+```bash
+git diff
+```
+
+Shows changes not yet staged.
+
+### View Staged Changes
+
+```bash
+git diff --staged
+```
+
+Shows changes that are staged but not committed.
+
+---
+
+# 5. Commit Changes
+
+### Create a Commit
+
+```bash
+git commit -m "Your commit message"
+```
+
+Creates a snapshot of staged changes.
+
+Example:
+
+```bash
+git commit -m "Added login page"
+```
+
+### Commit All Tracked Changes
+
+```bash
+git commit -am "Updated application"
+```
+
+Stages and commits tracked files at once.
+
+---
+
+# 6. Viewing Commit History
+
+### View Complete History
+
+```bash
+git log
+```
+
+### Compact History View
+
+```bash
+git log --oneline
+```
+
+### View Detailed Commit Statistics
+
+```bash
+git log --stat
+```
+
+### View History of a File
+
+```bash
+git log --follow filename
+```
+
+Tracks file history, even after renaming.
+
+### Show a Specific Commit
+
+```bash
+git show <commit-id>
+```
+
+Example:
+
+```bash
+git show a1b2c3d
+```
+
+---
+
+# 7. Branch Management
+
+### View All Branches
+
+```bash
+git branch
+```
+
+### Create a Branch
+
+```bash
+git branch branch-name
+```
+
+Example:
+
+```bash
+git branch feature-login
+```
+
+### Switch Branch
+
+```bash
+git checkout branch-name
+```
+
+### Create and Switch Together
+
+```bash
+git checkout -b branch-name
+```
+
+Example:
+
+```bash
+git checkout -b feature-monitoring
+```
+
+### New Method (Recommended)
+
+```bash
+git switch branch-name
+```
+
+Create and switch:
+
+```bash
+git switch -c branch-name
+```
+
+### Delete a Branch
+
+```bash
+git branch -d branch-name
+```
+
+---
+
+# 8. Merging Branches
+
+### Merge a Branch
+
+```bash
+git merge branch-name
+```
+
+Example:
+
+```bash
+git merge feature-login
+```
+
+Merges the feature branch into the current branch.
+
+---
+
+# 9. Working with Remote Repositories
+
+### View Remote Repositories
+
+```bash
+git remote -v
+```
+
+### Add a Remote
+
+```bash
+git remote add origin <repository-url>
+```
+
+Example:
+
+```bash
+git remote add origin https://github.com/user/project.git
+```
+
+### Change Remote URL
+
+```bash
+git remote set-url origin <new-url>
+```
+
+Example:
+
+```bash
+git remote set-url origin git@github.com:user/project.git
+```
+
+---
+
+# 10. Push Changes
+
+### First Push
+
+```bash
+git push -u origin main
+```
+
+### Push Changes Later
+
+```bash
+git push
+```
+
+### Push Specific Branch
+
+```bash
+git push origin branch-name
+```
+
+---
+
+# 11. Pull Latest Changes
+
+### Fetch and Merge
+
+```bash
+git pull
+```
+
+### Pull Specific Branch
+
+```bash
+git pull origin main
+```
+
+---
+
+# 12. Fetch Changes Only
+
+### Download Changes Without Merging
+
+```bash
+git fetch
+```
+
+### Fetch Specific Remote
+
+```bash
+git fetch origin
+```
+
+---
+
+# 13. Compare Changes
+
+### Compare Working Directory with Last Commit
+
+```bash
+git diff
+```
+
+### Compare Two Branches
+
+```bash
+git diff branch1..branch2
+```
+
+### Compare Two Commits
+
+```bash
+git diff commit1 commit2
+```
+
+---
+
+# 14. Stashing Changes
+
+### Save Current Changes Temporarily
+
+```bash
+git stash
+```
+
+### View Stash List
+
+```bash
+git stash list
+```
+
+### Restore Latest Stash
+
+```bash
+git stash pop
+```
+
+### Delete Latest Stash
+
+```bash
+git stash drop
+```
+
+### Clear All Stashes
+
+```bash
+git stash clear
+```
+
+---
+
+# 15. Deleting & Renaming Files
+
+### Delete a File
+
+```bash
+git rm filename
+```
+
+### Rename a File
+
+```bash
+git mv old-name new-name
+```
+
+---
+
+# 16. Undo Changes
+
+### Restore File Changes
+
+```bash
+git restore filename
+```
+
+### Restore All Files
+
+```bash
+git restore .
+```
+
+### Unstage Files
+
+```bash
+git restore --staged filename
+```
+
+### Revert a Commit
+
+```bash
+git revert <commit-id>
+```
+
+Creates a new commit that undoes previous changes.
+
+---
+
+# 17. Reset Commands (Use Carefully)
+
+### Soft Reset
+
+```bash
+git reset --soft HEAD~1
+```
+
+Removes the commit but keeps changes staged.
+
+### Mixed Reset
+
+```bash
+git reset HEAD~1
+```
+
+Keeps changes but unstages them.
+
+### Hard Reset
+
+```bash
+git reset --hard HEAD~1
+```
+
+Deletes commit and changes permanently.
+
+### Reset to Specific Commit
+
+```bash
+git reset --hard <commit-id>
+```
+
+---
+
+# 18. Rebase
+
+### Rebase Current Branch
+
+```bash
+git rebase branch-name
+```
+
+Applies your branch changes on top of another branch.
+
+---
+
+# 19. Git Ignore
+
+Create a file named:
+
+```text
+.gitignore
+```
+
+Example:
+
+```text
+node_modules/
+.env
+*.log
+*.tmp
+dist/
+.vscode/
+```
+
+Ignore matching files and folders from Git tracking.
+
+---
+
+# 20. SSH Setup Commands
+
+Generate SSH Key:
+
+```bash
+ssh-keygen -t ed25519 -C "your-email@example.com"
+```
+
+Display Public Key:
+
+```bash
+type $HOME\.ssh\id_ed25519.pub
+```
+
+Test GitHub Authentication:
+
+```bash
+ssh -T git@github.com
+```
+
+---
+
+# Most Frequently Used Commands (Daily Use)
+
+```bash
+git status
+git add .
+git commit -m "message"
+git push
+git pull
+git clone
+git branch
+git checkout -b feature-name
+git merge branch-name
+git log --oneline
+git diff
+git stash
+git fetch
+git remote -v
+```
+
+## Basic Git Workflow
+
+```text
+Create/Modify File
+        ↓
+    git status
+        ↓
+     git add .
+        ↓
+git commit -m "message"
+        ↓
+git push origin main
+```
+
+This is the standard workflow followed by Software Engineers, DevOps Engineers, and Site Reliability Engineers (SREs).
